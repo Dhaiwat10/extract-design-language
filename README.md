@@ -81,3 +81,7 @@ Not yet tested: the path that splits a long video across several reviewers, and 
 ## What it leaves out, on purpose
 
 The skill extracts a language to build new work in. It does not copy the product. Logos, artwork, photos, original copy and proprietary fonts stay out of everything it writes; previews use invented content and open stand-in fonts. It credits the source by name as an unofficial study, keeps personal data from recordings in a local `evidence/` folder, and asks before anything is published. `references/publishing.md` has the detail.
+
+## Licence
+
+[MIT](LICENSE). The licence covers the skill itself. It gives no rights to any reference you point the skill at.
