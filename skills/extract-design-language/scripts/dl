@@ -1,0 +1,16 @@
+#!/bin/bash
+# Runs dl.py in an isolated Python (-I) that has numpy and OpenCV, without touching the user's own Python.
+# usage: bash <skill>/scripts/dl [-w <work dir>] <command> ...     (see dl.py --help)
+#        bash <skill>/scripts/dl python <your_script.py> ...       run your own script in the same environment
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+if [ "$1" = "python" ]; then shift; TARGET=(); else TARGET=("$HERE/dl.py"); fi
+if command -v uv >/dev/null 2>&1; then
+  exec uv run --quiet --no-project --with numpy --with opencv-python-headless python -I "${TARGET[@]}" "$@"
+fi
+VENV="${DL_VENV:-$HOME/.cache/extract-design-language/venv}"
+if [ ! -x "$VENV/bin/python" ]; then
+  python3 -m venv "$VENV"
+  "$VENV/bin/pip" -q install numpy opencv-python-headless
+fi
+exec "$VENV/bin/python" -I "${TARGET[@]}" "$@"

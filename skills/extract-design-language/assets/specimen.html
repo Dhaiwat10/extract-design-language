@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specimen</title>
+<style>
+  :root { color-scheme: light dark; --sp-bg: #f6f6f4; --sp-fg: #1b1b1a; --sp-mute: #6d6d68; --sp-line: #dcdcd6; --sp-card: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --sp-bg: #151514; --sp-fg: #efefec; --sp-mute: #9a9a94; --sp-line: #30302d; --sp-card: #1e1e1c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--sp-bg); color: var(--sp-fg); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 96px; overflow-x: clip; }
+  header h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.15; text-wrap: balance; }
+  header p { margin: 0; color: var(--sp-mute); max-width: 70ch; }
+  .themes { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .themes button { font: inherit; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--sp-line); background: var(--sp-card); color: inherit; cursor: pointer; }
+  .themes button[aria-pressed=true] { background: var(--sp-fg); color: var(--sp-bg); border-color: var(--sp-fg); }
+  section { margin-top: 48px; }
+  h2 { margin: 0 0 16px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sp-mute); font-weight: 600; }
+  h3 { margin: 24px 0 10px; font-size: 13px; font-weight: 600; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+  .card { background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 10px; overflow: hidden; min-width: 0; }
+  .card .pad { padding: 10px 12px 12px; }
+  .name { font: 600 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  .val { font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--sp-mute); overflow-wrap: anywhere; }
+  .use { margin-top: 6px; font-size: 12px; color: var(--sp-mute); }
+  .sw { height: 72px; background-image: linear-gradient(45deg, #8882 25%, transparent 25% 75%, #8882 75%), linear-gradient(45deg, #8882 25%, transparent 25% 75%, #8882 75%); background-size: 12px 12px; background-position: 0 0, 6px 6px; }
+  .sw i { display: block; height: 100%; }
+  .type { display: grid; gap: 0; }
+  .type .row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--sp-line); min-width: 0; }
+  .type .sample { overflow: hidden; white-space: nowrap; text-overflow: clip; min-width: 0; }
+  .bars .row, .ease .row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: center; padding: 8px 0; border-top: 1px solid var(--sp-line); }
+  .bar { height: 14px; background: var(--sp-fg); border-radius: 2px; max-width: 100%; }
+  .box { width: 96px; height: 64px; background: var(--sp-fg); opacity: 0.85; margin: 16px auto 12px; }
+  .shadowbox { width: 96px; height: 56px; background: var(--sp-card); border-radius: 8px; margin: 28px auto; }
+  .lane { position: relative; height: 22px; border-radius: 11px; background: color-mix(in srgb, var(--sp-fg) 8%, transparent); }
+  .dot { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--sp-fg); }
+  .curve { width: 56px; height: 56px; flex: none; }
+  .curve path { fill: none; stroke: var(--sp-fg); stroke-width: 2; }
+  .curve rect { fill: none; stroke: var(--sp-line); }
+  .ease .row { grid-template-columns: 220px 56px minmax(0, 1fr); }
+  .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .controls select, .controls button { font: inherit; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--sp-line); background: var(--sp-card); color: inherit; }
+  iframe { width: 100%; height: 360px; border: 0; display: block; background: transparent; }
+  .fit { overflow: hidden; margin: 0 auto; } .fit iframe { transform-origin: 0 0; }
+  .comp { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
+  footer { margin-top: 64px; color: var(--sp-mute); font-size: 12px; }
+  @media (max-width: 640px) { .type .row, .bars .row { grid-template-columns: 1fr; gap: 4px; } .ease .row { grid-template-columns: 1fr 56px; } .ease .lane { grid-column: 1 / -1; } .comp { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .dot { transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const T = /*__TOKENS__*/null;
+const COMPONENTS = /*__COMPONENTS__*/[];
+const app = document.getElementById('app');
+const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) k === 'style' ? n.style.cssText = v : k === 'text' ? n.textContent = v : n.setAttribute(k, v); kids.flat().forEach(k => k && n.append(k)); return n; };
+const meta = T.meta || {};
+(meta.fontLinks || []).forEach(href => document.head.append(el('link', { rel: 'stylesheet', href })));
+const themes = (T.color && T.color.themes && T.color.themes.length ? T.color.themes : [{ id: 'default', name: 'Default' }]);
+let theme = themes[0].id;
+const families = Object.entries(T).filter(([k, v]) => !['name', 'version', 'meta', 'type'].includes(k) && v && Array.isArray(v.tokens));
+const all = Object.fromEntries(families.flatMap(([, f]) => f.tokens.map(t => [t.name, t])));
+const raw = t => { let v = t.value; if (v && typeof v === 'object') v = v[theme] ?? v[themes[0].id] ?? Object.values(v)[0]; return typeof v === 'number' ? v + 'px' : String(v); };
+const resolve = (t, depth = 0) => raw(t).replace(/\{([\w-]+)\}/g, (m, n) => all[n] && depth < 8 ? resolve(all[n], depth + 1) : m);
+const tokenCard = (t, top) => el('div', { class: 'card' }, top, el('div', { class: 'pad' }, el('div', { class: 'name', text: t.name }), el('div', { class: 'val', text: raw(t) }), t.usage ? el('div', { class: 'use', text: t.usage }) : null));
+const fam = id => (T.type && T.type.families && T.type.families[id]) || id || 'inherit';
+
+function render() {
+  app.textContent = '';
+  const head = el('header', {}, el('h1', { text: T.name || 'Design language' }), el('p', { text: [meta.source, meta.credit].filter(Boolean).join(' · ') }));
+  if (themes.length > 1) head.append(el('div', { class: 'themes' }, themes.map(th => { const b = el('button', { 'aria-pressed': String(th.id === theme), text: th.name || th.id }); b.onclick = () => { theme = th.id; render(); }; return b; })));
+  app.append(head);
+
+  for (const [key, f] of families) {
+    if (key === 'duration' || key === 'easing') continue;
+    const sec = el('section', {}, el('h2', { text: key }));
+    const groups = new Map();
+    f.tokens.forEach(t => { const g = t.group || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(t); });
+    for (const [g, toks] of groups) {
+      if (g) sec.append(el('h3', { text: g }));
+      if (key === 'color') sec.append(el('div', { class: 'grid' }, toks.map(t => tokenCard(t, el('div', { class: 'sw' }, el('i', { style: `background:${resolve(t)}` }))))));
+      else if (key === 'radius') sec.append(el('div', { class: 'grid' }, toks.map(t => tokenCard(t, el('div', { class: 'box', style: `border-radius:${resolve(t)}` })))));
+      else if (key === 'shadow') sec.append(el('div', { class: 'grid' }, toks.map(t => tokenCard(t, el('div', { class: 'shadowbox', style: `box-shadow:${resolve(t)}` })))));
+      else if (/^-?[\d.]+(px|rem|em)?$/.test(resolve(toks[0]))) sec.append(el('div', { class: 'bars' }, toks.map(t => el('div', { class: 'row' }, el('div', {}, el('div', { class: 'name', text: t.name }), el('div', { class: 'val', text: raw(t) }), t.usage ? el('div', { class: 'use', text: t.usage }) : null), el('div', { class: 'bar', style: `width:${/\d$/.test(resolve(t)) ? resolve(t) + 'px' : resolve(t)}` })))));
+      else sec.append(el('div', { class: 'grid' }, toks.map(t => tokenCard(t))));
+    }
+    app.append(sec);
+  }
+
+  if (T.type && T.type.groups) {
+    const sec = el('section', {}, el('h2', { text: 'type' }));
+    for (const g of T.type.groups) {
+      sec.append(el('h3', { text: `${g.name || g.family}: ${fam(g.family).split(',')[0]}` }));
+      sec.append(el('div', { class: 'type' }, (g.styles || []).map(s => {
+        const css = `font-family:${fam(s.family || g.family)};font-size:${s.fontSize};line-height:${s.lineHeight || 'normal'};font-weight:${s.fontWeight || 400};letter-spacing:${s.letterSpacing || 'normal'};font-stretch:${s.fontStretch || 'normal'};text-transform:${s.textTransform || 'none'};font-style:${s.fontStyle || 'normal'}`;
+        return el('div', { class: 'row' }, el('div', {}, el('div', { class: 'name', text: s.name }), el('div', { class: 'val', text: [s.fontSize + '/' + (s.lineHeight || 'normal'), s.fontWeight, s.letterSpacing, s.fontStretch, s.textTransform].filter(Boolean).join(' · ') }), s.usage ? el('div', { class: 'use', text: s.usage }) : null), el('div', { class: 'sample', style: css, text: s.sample || 'The quick brown fox 0123456789' }));
+      })));
+    }
+    app.append(sec);
+  }
+
+  const durs = (T.duration && T.duration.tokens) || [], eases = (T.easing && T.easing.tokens) || [];
+  if (durs.length || eases.length) {
+    const sec = el('section', {}, el('h2', { text: 'motion' }));
+    const ms = t => { const v = resolve(t); return /ms$/.test(v) ? parseFloat(v) : /s$/.test(v) ? parseFloat(v) * 1000 : parseFloat(v); };
+    const pick = el('select', {}, (durs.length ? durs : [{ name: '600ms', value: '600ms' }]).map(d => el('option', { value: ms(d), text: `${d.name} · ${Math.round(ms(d))} ms` })));
+    const play = el('button', { text: 'Play' });
+    sec.append(el('div', { class: 'controls' }, pick, play));
+    const lanes = (eases.length ? eases : [{ name: 'linear', value: 'linear' }]).map(e => {
+      const v = resolve(e), m = v.match(/cubic-bezier\(([^)]+)\)/), dot = el('div', { class: 'dot' }), lane = el('div', { class: 'lane' }, dot);
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '-4 -24 108 148'); svg.setAttribute('class', 'curve');
+      if (m) { const [x1, y1, x2, y2] = m[1].split(',').map(Number); svg.innerHTML = `<rect x="0" y="0" width="100" height="100"/><path d="M0 100 C ${x1 * 100} ${100 - y1 * 100}, ${x2 * 100} ${100 - y2 * 100}, 100 0"/>`; }
+      sec.append(el('div', { class: 'row' }, el('div', {}, el('div', { class: 'name', text: e.name }), el('div', { class: 'val', text: v }), e.usage ? el('div', { class: 'use', text: e.usage }) : null), svg, lane));
+      return { dot, lane, v };
+    });
+    sec.classList.add('ease');
+    let on = false;
+    const go = () => { on = !on; lanes.forEach(({ dot, lane, v }) => { dot.style.transition = `transform ${pick.value}ms ${v}`; dot.style.transform = on ? `translateX(${lane.clientWidth - 22}px)` : 'none'; }); };
+    play.onclick = go; pick.onchange = go;
+    if (durs.length) sec.append(el('h3', { text: 'Durations' }), el('div', { class: 'grid' }, durs.map(t => tokenCard(t))));
+    app.append(sec);
+  }
+
+  // meta.preview = { "width": 390, "height": 844 } frames every preview at that size (a phone screen, say), scaled down to fit.
+  const PV = (T.meta || {}).preview;
+  const frame = src => {
+    const f = el('iframe', { src, loading: 'lazy', title: src.split('/').slice(-2, -1)[0] });
+    if (!PV || !PV.width || !PV.height) return f;
+    const k = Math.min(1, 520 / PV.height, 400 / PV.width);
+    f.style.cssText = `width:${PV.width}px;height:${PV.height}px;transform:scale(${k})`;
+    const box = el('div', { class: 'fit' }, f);
+    box.style.cssText = `width:${PV.width * k}px;height:${PV.height * k}px`;
+    return box;
+  };
+  if (COMPONENTS.length) app.append(el('section', {}, el('h2', { text: 'components' }), el('div', { class: 'grid comp' }, COMPONENTS.map(src => el('div', { class: 'card' }, frame(src), el('div', { class: 'pad' }, el('div', { class: 'name', text: src.split('/').slice(-2, -1)[0] })))))));
+  app.append(el('footer', { text: [meta.credit, meta.measured].filter(Boolean).join(' ') }));
+  document.title = (T.name || 'Design language') + ': specimen';
+}
+render();
+</script>
+</body>
+</html>

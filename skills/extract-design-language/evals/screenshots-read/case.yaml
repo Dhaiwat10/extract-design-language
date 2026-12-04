@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: screenshots-read
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A short design-language read, not a full system: the palette (ground #101418, card #1E2530, accent #5B4BE6,
+  white and a muted grey for text), the constants across the three screens (24 pt margins, one card, one
+  full-width pill 48 pt tall, 24 pt card radius), a handful of rules, and a clear statement that stills carry
+  no motion and that type identification is limited. No components folder, no invented animation values.

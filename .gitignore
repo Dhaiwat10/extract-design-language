@@ -1,0 +1,14 @@
+# Test runs and references hold other people's material and personal data: local only.
+*-workspace/
+workspace/
+work/
+evidence/
+*.mov
+
+# Built packages
+dist/
+*.skill
+
+__pycache__/
+*.pyc
+.DS_Store

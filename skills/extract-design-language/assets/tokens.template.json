@@ -1,0 +1,91 @@
+{
+  "name": "Example Study",
+  "version": 1,
+  "meta": {
+    "source": "What the reference was: kind, size in points, frame rate and frame count if video",
+    "credit": "An unofficial study of <source>. Not affiliated with <owner>.",
+    "unit": "pt",
+    "measured": "What was measured and how; values whose usage starts with ~ are estimates.",
+    "fontLinks": ["https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"]
+  },
+  "color": {
+    "themes": [
+      { "id": "light", "name": "Light" },
+      { "id": "dark", "name": "Dark" }
+    ],
+    "tokens": [
+      { "name": "ground", "value": { "light": "#ffffff", "dark": "#111111" }, "group": "Surface", "usage": "The page. Replace with the measured background and where it applies." },
+      { "name": "surface", "value": { "light": "#f3f3f1", "dark": "#1c1c1c" }, "group": "Surface", "usage": "Raised areas: cards, sheets. Say what may sit on it." },
+      { "name": "text", "value": { "light": "#141414", "dark": "#f2f2f0" }, "group": "Text", "usage": "Body and headings unless a rule says otherwise." },
+      { "name": "text-muted", "value": { "light": "#6b6b66", "dark": "#9a9a94" }, "group": "Text", "usage": "Captions and secondary lines only." },
+      { "name": "accent", "value": "#5b4be6", "group": "Brand", "usage": "The one action per screen. State what it is never used for." },
+      { "name": "on-accent", "value": "#ffffff", "group": "Brand", "usage": "Text and icons on accent." },
+      { "name": "link", "value": "{accent}", "group": "Brand", "usage": "Inline links: the accent by rule." }
+    ]
+  },
+  "type": {
+    "families": {
+      "display": "Inter, system-ui, sans-serif",
+      "body": "Inter, system-ui, sans-serif"
+    },
+    "groups": [
+      {
+        "name": "Display",
+        "family": "display",
+        "styles": [
+          { "name": "display-hero", "fontSize": "56px", "lineHeight": "60px", "fontWeight": 800, "letterSpacing": "-0.02em", "sample": "Make it yours", "usage": "One per screen, two lines at most. Cap height measured at 40 pt." },
+          { "name": "display-title", "fontSize": "28px", "lineHeight": "32px", "fontWeight": 800, "letterSpacing": "-0.01em", "sample": "Pick a plan", "usage": "Section and card titles." }
+        ]
+      },
+      {
+        "name": "Body",
+        "family": "body",
+        "styles": [
+          { "name": "text-body", "fontSize": "16px", "lineHeight": "24px", "fontWeight": 400, "sample": "A sentence long enough to show the rhythm of the text.", "usage": "All running text." },
+          { "name": "text-label", "fontSize": "12px", "lineHeight": "16px", "fontWeight": 600, "letterSpacing": "0.06em", "textTransform": "uppercase", "sample": "Step two", "usage": "Eyebrows and field labels. Never longer than three words." }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      { "name": "space-2", "value": "8px", "usage": "Inside controls: icon to label." },
+      { "name": "space-4", "value": "16px", "usage": "Screen margin; gap between stacked controls." },
+      { "name": "space-8", "value": "32px", "usage": "Between sections." }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      { "name": "radius-control", "value": "12px", "usage": "Buttons and fields." },
+      { "name": "radius-card", "value": "20px", "usage": "Cards and sheets. Images inside take the same radius." },
+      { "name": "radius-full", "value": "999px", "usage": "Pills, avatars, dots." }
+    ]
+  },
+  "size": {
+    "tokens": [
+      { "name": "size-control", "value": "48px", "usage": "Height of every button and field." }
+    ]
+  },
+  "shadow": {
+    "tokens": [
+      { "name": "shadow-lift", "value": { "light": "0 8px 24px rgba(0,0,0,0.12)", "dark": "0 8px 24px rgba(0,0,0,0.5)" }, "usage": "Only on things that float above the page: sheets and menus." }
+    ]
+  },
+  "duration": {
+    "tokens": [
+      { "name": "dur-press", "value": "100ms", "usage": "Pressed state in and out." },
+      { "name": "dur-enter", "value": "400ms", "usage": "Every entrance. Say how many moves it was measured on." }
+    ]
+  },
+  "easing": {
+    "tokens": [
+      { "name": "ease-out", "value": "cubic-bezier(0.2, 0.9, 0.3, 1)", "usage": "Entrances. Give the fit: how many moves, the error, whether anything overshoots." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "usage": "Things that travel between two rests." }
+    ]
+  },
+  "distance": {
+    "tokens": [
+      { "name": "rise", "value": "24px", "usage": "How far entering text travels upward." }
+    ]
+  }
+}

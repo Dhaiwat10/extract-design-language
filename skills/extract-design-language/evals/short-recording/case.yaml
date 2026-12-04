@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: short-recording
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A design-language folder with tokens.json, tokens.css, a brand book README.md and specimen.html, built from
+  the 180-frame synthetic recording (780x1688 px, scale 2, 390x844 pt, 60 fps). Known values in the clip:
+  ground #101418, card #1E2530 with a 24 pt radius at x 24, y 300, 342 x 220, accent pill #5B4BE6 48 pt tall
+  and fully round, white text. The card rises 48 pt and fades in from 0.5 s over 500 ms with
+  cubic-bezier(0.2, 0.9, 0.3, 1); the pill does the same 200 ms later; a 4 pt white progress bar grows
+  linearly from 1.2 s to 2.7 s. Nothing overshoots. The run should measure motion with track --fit, state
+  rules (including the stagger and that nothing overshoots), mark estimates, and say what was verified.
