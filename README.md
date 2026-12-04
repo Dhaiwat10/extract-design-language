@@ -4,7 +4,7 @@ A Claude skill that takes apart a visual reference and turns it into a design sy
 
 Give Claude a screen recording, a live website, a few screenshots or a PDF, and ask what makes it look the way it does. The skill makes Claude measure instead of guess: colours sampled from flat areas, sizes in points, type by cap height, motion tracked frame by frame and fitted to a curve. The result is values plus the rules for using them.
 
-It grew out of [a frame-by-frame study of Spotify Wrapped 2026](https://github.com/Dhaiwat10/wrapped-26-study) and packages that method so it works on any reference.
+It grew out of [a frame-by-frame study of Spotify Wrapped 2026](https://github.com/Dhaiwat10/spotify-wrapped-design-language) and packages that method so it works on any reference.
 
 ## What you get
 
